@@ -1,0 +1,167 @@
+{
+  "info": {
+    "name": "Huellitas PUCE API",
+    "description": "Solicitudes para probar las rutas de mascotas y adopciones.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "idMascota", "value": "1" },
+    {
+      "key": "imagenUrl",
+      "value": "https://TU-PROYECTO.supabase.co/storage/v1/object/public/mascotas/luna.jpg"
+    },
+    { "key": "idSolicitudRechazo", "value": "1" },
+    { "key": "idSolicitudAprobacion", "value": "2" }
+  ],
+  "item": [
+    {
+      "name": "Estado API",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Registrar mascota",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Luna\",\n  \"especie\": \"Perro\",\n  \"edad\": 2,\n  \"tamano\": \"Mediana\",\n  \"estado_salud\": \"Vacunada y desparasitada\"\n}"
+        },
+        "url": "{{baseUrl}}/mascotas"
+      }
+    },
+    {
+      "name": "Listar mascotas",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/mascotas"
+      }
+    },
+    {
+      "name": "Buscar mascotas",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/mascotas?buscar=Perro"
+      }
+    },
+    {
+      "name": "Consultar mascota por ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/mascotas/{{idMascota}}"
+      }
+    },
+    {
+      "name": "Actualizar imagen de mascota",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"imagen_url\": \"{{imagenUrl}}\"\n}"
+        },
+        "url": "{{baseUrl}}/mascotas/{{idMascota}}/imagen"
+      }
+    },
+    {
+      "name": "Enviar solicitud para rechazar",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_mascota\": {{idMascota}},\n  \"nombre_solicitante\": \"Ana Torres\",\n  \"correo\": \"ana@example.com\",\n  \"telefono\": \"0991234567\"\n}"
+        },
+        "url": "{{baseUrl}}/solicitudes"
+      }
+    },
+    {
+      "name": "Listar solicitudes",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/solicitudes"
+      }
+    },
+    {
+      "name": "Rechazar solicitud",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estado_solicitud\": \"Rechazada\"\n}"
+        },
+        "url": "{{baseUrl}}/solicitudes/{{idSolicitudRechazo}}/estado"
+      }
+    },
+    {
+      "name": "Enviar solicitud para aprobar",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_mascota\": {{idMascota}},\n  \"nombre_solicitante\": \"Carlos Ruiz\",\n  \"correo\": \"carlos@example.com\",\n  \"telefono\": \"0987654321\"\n}"
+        },
+        "url": "{{baseUrl}}/solicitudes"
+      }
+    },
+    {
+      "name": "Aprobar solicitud",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estado_solicitud\": \"Aprobada\"\n}"
+        },
+        "url": "{{baseUrl}}/solicitudes/{{idSolicitudAprobacion}}/estado"
+      }
+    },
+    {
+      "name": "Verificar estado adoptada",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/mascotas/{{idMascota}}"
+      }
+    },
+    {
+      "name": "Registrar mascota con imagen desde el computador",
+      "request": {
+        "method": "POST",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "nombre", "value": "Nina", "type": "text" },
+            { "key": "especie", "value": "Perro", "type": "text" },
+            { "key": "edad", "value": "2", "type": "text" },
+            { "key": "tamano", "value": "Mediana", "type": "text" },
+            {
+              "key": "estado_salud",
+              "value": "Vacunada y desparasitada; en buen estado de salud.",
+              "type": "text"
+            },
+            { "key": "imagen", "type": "file", "src": "" }
+          ]
+        },
+        "url": "{{baseUrl}}/mascotas"
+      }
+    }
+  ]
+}

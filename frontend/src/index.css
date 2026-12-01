@@ -1,0 +1,4 @@
+:root { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+body { margin: 0; min-width: 320px; background: #f8f9fa; }
+a { text-underline-offset: 2px; }
+:where(a, button, input, select, textarea):focus-visible { outline: 3px solid #084298; outline-offset: 2px; }
